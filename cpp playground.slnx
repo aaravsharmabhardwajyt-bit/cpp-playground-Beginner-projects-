@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="cpp playground.vcxproj" Id="8ef179ec-8274-4951-b68f-6f4766566118" />
+</Solution>

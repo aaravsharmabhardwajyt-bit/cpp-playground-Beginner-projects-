@@ -137,6 +137,9 @@ int main() {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			livesLeft(lives, word);
+				
+
+
 		}
 	}
 

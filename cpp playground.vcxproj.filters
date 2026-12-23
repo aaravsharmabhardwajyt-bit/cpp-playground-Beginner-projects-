@@ -30,7 +30,7 @@
     <ClCompile Include="WordGuessingGame1.0.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="WordGuessingGame2.0.cpp">
+    <ClCompile Include="casino-simlator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

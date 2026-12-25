@@ -66,7 +66,7 @@ void WordGuessingGame(int& VirtualMoney) {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives); 
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 		}
 	}
 
@@ -84,7 +84,7 @@ void WordGuessingGame(int& VirtualMoney) {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 		}
 	}
 
@@ -103,7 +103,7 @@ void WordGuessingGame(int& VirtualMoney) {
 
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 		}
 	}
 
@@ -121,7 +121,7 @@ void WordGuessingGame(int& VirtualMoney) {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 		}
 	}
 
@@ -138,7 +138,7 @@ void WordGuessingGame(int& VirtualMoney) {
 		else {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 
 
 
@@ -159,7 +159,7 @@ void WordGuessingGame(int& VirtualMoney) {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 		}
 	}
 
@@ -174,7 +174,7 @@ void WordGuessingGame(int& VirtualMoney) {
 		else {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
-			livesLeft(lives, word, VirtualMoney);
+			if(!livesLeft(lives, word, VirtualMoney)){ return;}
 		}
 	}
 	if (lives > 0) {

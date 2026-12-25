@@ -22,7 +22,8 @@ void livesLeft(int& lives, std::string& word, int& VirtualMoney) {
 			std::cout << "Game Over" << "\n";
 			std::cout << "The final word is: " << word << "\n";
 			VirtualMoney -= 100; // Deduct $100 from virtual money for losing the game
-			return;
+			exit(0);
+
 		}
 	}
 

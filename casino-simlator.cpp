@@ -26,6 +26,7 @@ bool livesLeft(int& lives, std::string& word, int& VirtualMoney) {
 
 		}
 	}
+	return true;
 
 }
 void WordGuessingGame(int& VirtualMoney) {
@@ -187,6 +188,7 @@ void WordGuessingGame(int& VirtualMoney) {
 
 	//}
 	std::cout << "The final word is: " << word << "\n";
+	
 	return;
 
 }

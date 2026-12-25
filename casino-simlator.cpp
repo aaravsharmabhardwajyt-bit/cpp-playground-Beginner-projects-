@@ -5,7 +5,7 @@
 #include<ctime>
 #include "Rock-paper-scissors.h"
 #include "Menu-Casino-Sim.h"
-void livesLeft(int& lives, std::string& word) {
+void livesLeft(int& lives, std::string& word, int& VirtualMoney) {
 	if (lives == 3) {
 		std::cout << "You have 3 lives left" << "\n";
 	}
@@ -21,13 +21,14 @@ void livesLeft(int& lives, std::string& word) {
 		case 0:
 			std::cout << "Game Over" << "\n";
 			std::cout << "The final word is: " << word << "\n";
+			VirtualMoney -= 100; // Deduct $100 from virtual money for losing the game
 			exit(0);
 			break;
 		}
 	}
 
 }
-void WordGuessingGame() {
+void WordGuessingGame(int& VirtualMoney) {
 	srand(static_cast<unsigned int>(time(NULL)));
 	int lives = 3;
 	std::string Words[] = { "Apple", "Banana", "Earth", "Always", "Before", "Change", "Demand", "Effort", "Growth", "Happen", "Listen", "Notice", "People", "Player", "Reason", "Season", "Speech", "Spirit", "Spring", "Stable", "Status", "Stream", "Strong", "Studio", "Submit", "Sudden", "Suffer", "Summer", "Summit", "Sunset", "Superb", "Supper", "Supply", "System", "Talent", "Target", "Tasty", "Teacher", "Temple", "Tenant", "Tender", "Tennis", "Tenure", "Terror", "Thanks", "Theory", "Thesis", "Thirty", "Thread", "Threat", "Thrive", "Throat", "Throne", "Thrill", "Ticket", "Timber", "Timely", "Timing", "Tissue", "Tongue", "Topics", "Torque", "Towers", "Tracks", "Trades", "Tragic", "Trails", "Trains", "Traits", "Travel", "Treaty", "Trends", "Trials", "Tribes", "Tricks", "Triple", "Troops", "Trophy", "Tuners", "Tunnel", "Turner", "Twelve", "Twenty", "Typing", "Unique", "United", "Unpack", "Unseen", "Update", "Upheld", "Uplift", "Upload", "Uproot", "Upside", "Upward", "Urgent", "Usable", "Useful", "Valley", "Valued", "Valves", "Vanish", "Vapors", "Varied", "Vaster", "Vector", "Velvet", "Vendor", "Venues", "Verbal", "Verify", "Verses", "Versus", "Vessel", "Vested", "Victim", "Vector", "Viewer", "Vigils", "Villas", "Vortex", "Voices", "Volume", "Vortex", "Voters", "Voting", "Vowels", "Voyage", "Wafers", "Wagers", "Waking", "Walked", "Walker", "Wallet", "Walnut", "Wander", "Wanted", "Warmer", "Warmth", "Warned", "Warped", "Washed", "Washer", "Wasted", "Waster", "Wastes", "Waters", "Watery", "Waved", "Wavers", "Waves", "Waving", "Waxing", "Wealth", "Weapon", "Wearer", "Weasel", "Weaver", "Weekly", "Weeped", "Weight", "Weirds", "Welded", "Welder", "Wended", "Wetted", "Whales", "Wharfs", "Wheels", "Wheeze", "Whiles", "Whined", "Whines", "Whirls", "Whisky", "Whisky", "Wholly", "Whoops", "Wicked", "Wicker", "Widely", "Widens", "Widest", "Widows", "Widths", "Wields", "Wiggle", "Wilder", "Wildly", "Willow", "Winced", "Winces", "Winded", "Winder", "Window", "Winds", "Winery", "Winged", "Winger", "Winks", "Winner", "Winter", "Wintry", "Wipers", "Wiping", "Wirier", "Wiring", "Wisdom", "Wisely", "Wisest", "Wished", "Wishes", "Wisher", "Wispier", "Witchy", "Wither", "Within", "Wizard", "Wobble", "Wobbly", "Woeful", "Wolves", "Wombat", "Wonder", "Wonted", "Wooden", "Woofer", "Woolen", "Worded", "Worker", "Workup", "Worlds", "Wormed", "Worry", "Worsen", "Worthy", "Wounds", "Wovens", "Wrang", "Wraps", "Wraths", "Wreaks", "Wreath", "Wrecks", "Wrench", "Wrests", "Wretched", "Wrists", "Writer", "Writes", "Writhe", "Wrongs", "Wrongly", "Wrought", "Wrung", "Yachts", "Yawned", "Yearly", "Yearns", "Yeasts", "Yeasty", "Yelled", "Yeller", "Yellow", "Yelped", "Yields", "Yodels", "Yogurt", "Yolked", "Youngs", "Youths", "Zipper", "Zircon", "Zodiac", "Zombie", "Zoning", "Zoomed", "Zygote", "Abacus", "Abduct", "Abroad", "Absorb", "Accent", "Accept", "Access", "Accord", "Accuse", "Acidic", "Acorns", "Across", "Acting", "Action", "Active", "Actors", "Actual", "Acuten", "Adapts", "Addict", "Adding", "Addres", "Admire", "Admits", "Adored", "Adores", "Adorns", "Adrift", "Adults", "Advent", "Adverb", "Advice", "Advise", "Aerial", "Affair", "Affect", "Afford", "Afraid", "Agency", "Agenda", "Agents", "Aghast", "Agrees", "Agreed", "Ailing", "Aiming", "Airbag", "Airing", "Airman", "Airmen", "Airport", "Airway", "Aisles", "Alarms", "Albedo", "Albert", "Albums", "Alcove", "Alders", "Alertn", "Alerts", "Alibis", "Aliens", "Alight", "Aligns", "Alikes", "Aliven", "Alkali", "Allays", "Allege", "Alleys", "Allied", "Allies", "Allots", "Allows", "Alloys", "Allude", "Allure", "Almond", "Almost", "Alongs", "Alonen", "Aloofs", "Alouds", "Alphas", "Alpine", "Altars", "Alters", "Alumni", "Always", "Amazed", "Amazes", "Ambern", "Ambush", "Amends", "Amiens", "Amidst", "Amigos", "Amissn", "Ammonia", "Amount", "Ampera", "Ampler", "Amused", "Amuses", "Anchor", "Angels", "Angers", "Angina", "Angled", "Angler", "Angles", "Angora", "Angry", "Animal", "Animas", "Anions", "Ankles", "Letn", "Annals", "Anneal", "Annexn", "Annoys", "Annual", "Annuls", "Anodes", "Anoint", "Answer", "Antler", "Anuses", "Anvils", "Anxiet", "Anyhow", "Anyone", "Anyway", "Aortan", "Apaces", "Apartn", "Apathy", "Apexen", "Apices", "Apiece", "Apishn", "Aplomb", "Apneas", "Apolog", "Appall", "Appeal", "Appear", "Append", "Apples", "Applet", "Aprons", "Aptest", "Arabic", "Arable", "Arcade", "Arcan", "Arched", "Archer", "Arches", "Archiv", "Ardent", "Ardor", "Areas", "Arenas", "Argons", "Argued", "Arguer", "Argues", "Aridas", "Arisen", "Arises", "Armada", "Armful", "Armies", "Arming", "Armlet", "Armory", "Pit", "Aromas", "Around", "Arouse", "Arraig", "Arrang", "Arrays", "Arrest", "Arrive", "Arrows", "Arrowy", "Arson", "Artery", "Artful", "Artist", "Artyn", "Ascent", "Ashen", "Ashes", "Ashing", "Ashore", "Aside", "Asked", "Asker", "Asking", "Asleep", "Aspect", "Aspens", "Aspire", "Assail", "Assans", "Assays", "Assent", "Assert", "Assess", "Assets", "Assign", "Assist", "Assize", "Associ", "Assort", "Assume", "Assure", "Astern", "Asthma", "Astral", "Astray", "Astrid", "Astute", "Asylum", "Atolls", "Atomic", "Atomsa", "Atonen", "Atones", "Atopian", "Atria", "Atrium", "Attach", "Attack", "Attain", "Attent", "Attest", "Atticn", "Attire", "Attorn", "Attract", "Attun", "Auburn", "Audits", "Augers", "Augur", "August", "Aunts", "Aurora", "Austra", "Author", "Autis", "Auto", "Autumn", "Availa", "Avails", "Avenue", "Avera", "Avern", "Avers", "Avert", "Avian", "Aviary", "Avidl", "Avoids", "Avow", "Avowed", "Awaits", "Awaked", "Awaken", "Awakes", "Awards", "Aware", "Awash", "Aways", "Awful", "Awhil", "Awning", "Awoken", "Axially", "Axioms", "Axles", "Axons", "Azale", "Azimut", "Azure", "Babble", "Babes", "Baboon", "Backed", "Backer", "Backup", "Bacons", "Badges", "Badg", "Badger", "Badly", "Baffle", "Bagel", "Bagg", "Bagged", "Bagger", "Bagg", "Baggy", "Bags", "Bahama", "Bailed", "Bailer", "Bairn", "Baited", "Baits", "Baked", "Baker", "Bakery", "Bakes", "Bakin", "Balanc", "Balcon", "Balds", "Baled", "Baler", "Bales", "Balked", "Balky", "Balla", "Ballad", "Balled", "Ballot", "Balls", "Balm", "Balmy", "Balsa", "Balti", "Bambo", "Bamboo", "Banal", "Banana", "Banda", "Banded", "Bander", "Bandit", "Bandw", "Bandy", "Baned", "Banes", "Bangs", "Banish", "Banjo", "Banked", "Banker", "Banks", "Banned", "Banner", "Banns", "Banque", "Banter", "Banyan", "Banza", "Baobab", "Barbed", "Barber", "Barbs", "Barded", "Barel", "Barely", "Barer", "Barest", "Barf", "Barfly", "Barg" };
@@ -65,7 +66,7 @@ void WordGuessingGame() {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives); 
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 		}
 	}
 
@@ -83,7 +84,7 @@ void WordGuessingGame() {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 		}
 	}
 
@@ -102,7 +103,7 @@ void WordGuessingGame() {
 
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 		}
 	}
 
@@ -120,7 +121,7 @@ void WordGuessingGame() {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 		}
 	}
 
@@ -137,7 +138,7 @@ void WordGuessingGame() {
 		else {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 
 
 
@@ -158,7 +159,7 @@ void WordGuessingGame() {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
 			//void livesLeft(int& lives);
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 		}
 	}
 
@@ -173,10 +174,18 @@ void WordGuessingGame() {
 		else {
 			std::cout << "Nope wrong" << "\n";
 			lives--;
-			livesLeft(lives, word);
+			livesLeft(lives, word, VirtualMoney);
 		}
 	}
+	if (lives > 0) {
+		std::cout << "Congratulations! You guessed the word correctly: " << word << "\n";
+		VirtualMoney += 100; // Player wins $100 for guessing the word correctly
+	}
+	//else {
+	//	std::cout << "Game Over! You ran out of lives." << "\n";
+	//	VirtualMoney -= 100; // Player loses $100 for running out of lives
 
+	//}
 	std::cout << "The final word is: " << word << "\n";
 
 
@@ -266,10 +275,10 @@ int main() {
 				//std::cin >> PlayerSumGuess;
 				std::string AboveOrBelow;
 				std::cout << "Do you want to guess if the sum will be above or below your guess? (Enter 'above' or 'below'): ";
-				std::cin >> AboveOrBelow;
+				std::getline(std::cin, AboveOrBelow);
 				std::cout << "Guess the sum of two dice rolls (6 each dice): ";
 				std::cin >> PlayerSumGuess;
-
+				std::cin.ignore(); // Clear the input buffer
 				if (AboveOrBelow == "Above" || AboveOrBelow == "above") {
 					if (dice1 + dice2 > PlayerSumGuess) {
 						std::cout << "You guessed above and the sum is " << dice1 + dice2 << ". You win!" << "\n";
@@ -306,15 +315,15 @@ int main() {
 				}
 			}
 			else if (choice == "word guessing game") {
-				WordGuessingGame();
+				WordGuessingGame(VirtualMoney);
 				AskContinueOrExit(ContinueOrExit);
 			}
 			else if (choice == "rock paper scissors") {
-				RockPaperScissors();
+				RockPaperScissors(VirtualMoney);
 				AskContinueOrExit(ContinueOrExit);
 			}
 			else {
-				std::cout << "Invalid choice. Please choose either 'coin flip' or 'jackpot' or 'dice challenge'." << "\n";
+				std::cout << "Invalid choice. Please choose either 'coin flip' or 'jackpot' or 'dice challenge' or 'word guessing game' or 'rock paper scissors'." << "\n";
 				AskContinueOrExit(ContinueOrExit);
 			}
 		}

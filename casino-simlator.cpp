@@ -22,8 +22,7 @@ void livesLeft(int& lives, std::string& word, int& VirtualMoney) {
 			std::cout << "Game Over" << "\n";
 			std::cout << "The final word is: " << word << "\n";
 			VirtualMoney -= 100; // Deduct $100 from virtual money for losing the game
-			exit(0);
-			break;
+			return;
 		}
 	}
 
@@ -187,7 +186,7 @@ void WordGuessingGame(int& VirtualMoney) {
 
 	//}
 	std::cout << "The final word is: " << word << "\n";
-
+	return;
 
 }
 void AskContinueOrExit(std::string &ContinueOrExit){

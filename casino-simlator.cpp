@@ -5,7 +5,7 @@
 #include<ctime>
 #include "Rock-paper-scissors.h"
 #include "Menu-Casino-Sim.h"
-void livesLeft(int& lives, std::string& word, int& VirtualMoney) {
+bool livesLeft(int& lives, std::string& word, int& VirtualMoney) {
 	if (lives == 3) {
 		std::cout << "You have 3 lives left" << "\n";
 	}
@@ -22,7 +22,7 @@ void livesLeft(int& lives, std::string& word, int& VirtualMoney) {
 			std::cout << "Game Over" << "\n";
 			std::cout << "The final word is: " << word << "\n";
 			VirtualMoney -= 100; // Deduct $100 from virtual money for losing the game
-			exit(0);
+			return false;
 
 		}
 	}

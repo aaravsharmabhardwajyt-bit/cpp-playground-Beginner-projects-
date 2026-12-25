@@ -157,7 +157,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Menu.h" />
+    <ClInclude Include="Menu-Casino-Sim.h" />
+    <ClInclude Include="Menu-calculator.h" />
+    <ClInclude Include="Rock-paper-scissors.h" />
     <ClInclude Include="Welcome-to-quiz.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

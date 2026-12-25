@@ -35,10 +35,16 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Menu.h">
+    <ClInclude Include="Menu-calculator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Welcome-to-quiz.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Rock-paper-scissors.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Menu-Casino-Sim.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

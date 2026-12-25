@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 #include<cmath>
-#include "Menu.h"
+#include "Menu-calculator.h"
 void input(long double* c, char* a, long double* b) {
     std::cout << "Enter the first number: ";
     std::cin >> *c;
